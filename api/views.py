@@ -357,6 +357,8 @@ class DoctorAppointmentsView(APIView):
         )
         data = [
             {
+                "appointment_id": str(a.id),
+                "status": a.status,
                 "user": {
                     "name": a.patient.name,
                     "surname": a.patient.surname,

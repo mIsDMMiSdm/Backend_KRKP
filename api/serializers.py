@@ -66,9 +66,10 @@ class PatientProfileSerializer(serializers.ModelSerializer):
 
 class DoctorProfileSerializer(PatientProfileSerializer):
     speciality = serializers.CharField(source="doctor_profile.specialty", read_only=True)
+    doctor_id = serializers.UUIDField(source="doctor_profile.id", read_only=True)
 
     class Meta(PatientProfileSerializer.Meta):
-        fields = PatientProfileSerializer.Meta.fields + ("speciality",)
+        fields = PatientProfileSerializer.Meta.fields + ("speciality", "doctor_id")
 
 
 class UpdateProfileSerializer(serializers.ModelSerializer):
